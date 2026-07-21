@@ -1,7 +1,7 @@
 //구글제미나이 api키
-const API_KEY = 'AQ.Ab8RN6I2KPZ_61SVcgoH3jBJu_TMpVFCiNWe7JYlZGVpSgZ8zw';
+const API_KEY = '';
 //구글app script 구글시트연결
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyAKb7lsCfBIGaDugr93Mka_6jpe6G3xQaPTcq8oKhqPl6Nd2mhsW7L6f0sBAdiTTVK/exec';
+const APPS_SCRIPT_URL = '';
 
 
 // 화면 전환 함수
