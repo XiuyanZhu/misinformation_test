@@ -4,10 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HCIL_중장년층의 허위정보 동영상 연구</title>
+    <title>HCIL_중장년층의 동영상 허위정보 판별학습 관련 연구</title>
     <link rel="stylesheet" href="css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR&display=swap" rel="stylesheet">
     <script src="js/config.js"></script>
+    <script src="js/videos.js"></script>
     <script defer src="js/main.js"></script>
 </head>
 
@@ -15,30 +16,33 @@
 
     <header>
         <div class="inner">
-            <!-- 테스트용 -->
             <nav class="steps">
-                <div class="step active" onclick="showScreen('s-intro'); updateSteps(0)">
-                    <div class="dot">1</div><span>연구 설명</span>
+                <div class="step active" onclick="showScreen('s-setting'); updateSteps(0)">
+                    <div class="dot">0</div><span>실험설정</span>
                 </div>
                 <div class="step-sep"></div>
-                <div class="step" onclick="showScreen('s-setting'); updateSteps(1)">
-                    <div class="dot">2</div><span>실험설정</span>
+                <div class="step" onclick="showScreen('s-pretest'); updateSteps(1)">
+                    <div class="dot">1</div><span>프리테스트</span>
                 </div>
                 <div class="step-sep"></div>
-                <div class="step" onclick="showScreen('s-pretest'); updateSteps(2)">
-                    <div class="dot">3</div><span>프리테스트</span>
+                <div class="step" onclick="showScreen('s-intro'); updateSteps(2)">
+                    <div class="dot">2</div><span>학습자료</span>
                 </div>
                 <div class="step-sep"></div>
                 <div class="step" onclick="showScreen('s-learn-A'); updateSteps(3)">
-                    <div class="dot">4</div><span>학습</span>
+                    <div class="dot">3</div><span>학습</span>
                 </div>
                 <div class="step-sep"></div>
                 <div class="step" onclick="showScreen('s-posttest'); updateSteps(4)">
-                    <div class="dot">5</div><span>포스트테스트</span>
+                    <div class="dot">4</div><span>포스트테스트</span>
                 </div>
                 <div class="step-sep"></div>
                 <div class="step" onclick="showScreen('s-survey'); updateSteps(5)">
-                    <div class="dot">6</div><span>사후 설문</span>
+                    <div class="dot">5</div><span>사후 설문</span>
+                </div>
+                <div class="step-sep"></div>
+                <div class="step" onclick="showScreen('s-done'); updateSteps(6)">
+                    <div class="dot">6</div><span>완료</span>
                 </div>
             </nav>
         </div>
@@ -46,26 +50,85 @@
 
     <main>
         <div class="inner">
-
-            <!-- 1번째 페이지: 연구 설명 -->
-            <div class="screen active" id="s-intro">
+            <div class="screen" id="s-intro">
                 <div class="card">
                     <div class="intro-section">
-                        <div class="sec-lbl">인사 및 소개</div>
+                        <div class="sec-lbl">학습 전 자료</div>
                         <p class="intro-body">
-                            안녕하세요! <br>
-                            이화여자대학교 컴퓨터공학과 인간-컴퓨터 상호작용 연구실입니다.<br>
-                            오늘 실험에 참여해주셔서 감사합니다. 
+                            허위정보를 판별하는 데는 아래와 같은 <strong>6가지 단서</strong>가 있습니다.<br>
+                            이러한 점을 유의하면서 영상이 허위정보인지 아닌지 생각해보세요.
                         </p>
+
+                        <div class="textbook-list">
+
+                            <div class="textbook-item">
+
+                                <div class="textbook-content">
+                                    <div class="textbook-title"> 근거없는 완치 및 치료효과 주장</div>
+                                    <div class="textbook-desc">과학적으로 검증되지 않은 치료 효과를 사실인 것처럼 주장합니다.</div>
+                                    <div class="textbook-ex">예) "이 영양제 하나로 고혈압이 완전히 낫습니다", "마늘즙을 매일 마시면 혈관이 깨끗해집니다"
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="textbook-item">
+
+                                <div class="textbook-content">
+                                    <div class="textbook-title">특정 제품 구매 및 콘텐츠 클릭 유도</div>
+                                    <div class="textbook-desc">특정 제품을 구매하거나 다른 영상/링크를 클릭하도록 유도합니다.</div>
+                                    <div class="textbook-ex">예) "저희 공식 쇼핑몰에서 지금 바로 구매하세요", "더 자세한 내용은 프로필 링크를 클릭하세요"
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="textbook-item">
+
+                                <div class="textbook-content">
+                                    <div class="textbook-title">검증되지 않은 전문가 자격 사칭</div>
+                                    <div class="textbook-desc">전문가 또는 전문의라고 소개하지만 실제 자격을 확인할 수 없습니다.</div>
+                                    <div class="textbook-ex">예) "저는 20년 경력의 의사입니다" (면허 확인 불가), "OO의학 전문가가 직접 알려드립니다" (어떤
+                                        기관인지 불명확)</div>
+                                </div>
+                            </div>
+
+                            <div class="textbook-item">
+
+                                <div class="textbook-content">
+                                    <div class="textbook-title">검증된 방법 대체 가능 주장</div>
+                                    <div class="textbook-desc">병원 치료나 전문가 처방 대신 간단한 방법으로 해결할 수 있다고 주장합니다.</div>
+                                    <div class="textbook-ex">예) "약 먹지 말고 이것만 드세요", "비싼 병원 갈 필요 없이 집에서 간단히 해결"</div>
+                                </div>
+                            </div>
+
+                            <div class="textbook-item">
+
+                                <div class="textbook-content">
+                                    <div class="textbook-title">공포심, 불안감 자극</div>
+                                    <div class="textbook-desc">두려움이나 불안감을 조성해서 영상에 집중하게 만듭니다.</div>
+                                    <div class="textbook-ex">예) "지금 이걸 모르면 큰일납니다", "이 증상 방치하면 암으로 발전할 수 있어요"</div>
+                                </div>
+                            </div>
+
+                            <div class="textbook-item">
+                                <!--<div class="textbook-num">6</div>-->
+                                <div class="textbook-content">
+                                    <div class="textbook-title">출처 불명의 주장 또는 사례를 과학적 근거처럼 제시</div>
+                                    <div class="textbook-desc">누가 말했는지, 어떤 연구인지 확인할 수 없는 내용을 사실처럼 제시합니다.</div>
+                                    <div class="textbook-ex">예) "제 지인이 이 방법으로 10kg을 뺐습니다", "어느 연구에서 효과가 입증됐습니다" (어떤 연구인지
+                                        불명확)</div>
+                                </div>
+                            </div>
+
+                        </div>
                     </div>
+
                     <div class="foot">
-                        <button class="btn-primary" onclick="showScreen('s-setting'); updateSteps(1)">다음 →</button>
+                        <button class="btn-secondary" onclick="preSubmit(); updateSteps(3)">다음 →</button>
                     </div>
                 </div>
             </div>
-
-            <!-- 2번째 페이지: 실험 설정 -->
-            <div class="screen" id="s-setting">
+            <!-- 1번째 페이지: 실험 설정 -->
+            <div class="screen active" id="s-setting">
                 <div class="card">
                     <div class="sec-lbl">학습 조건 선택</div>
                     <div class="cond-grid">
@@ -87,30 +150,41 @@
                         <input type="text" id="pid-input" placeholder="예: P01">
                     </div>
                     <div class="foot">
-                        <button class="btn-secondary" onclick="showScreen('s-intro'); updateSteps(0)">이전</button>
+                        <!--
+                            [주석 보존] 연구 설명 페이지로 돌아가는 이전 버튼
+                            <button class="btn-secondary" onclick="showScreen('s-intro'); updateSteps(0)">이전</button>
+                        -->
                         <button class="btn-secondary" onclick="startExperiment()">실험 시작 →</button>
                     </div>
                 </div>
             </div>
 
-            <!-- 3번째 페이지: 프리테스트 -->
+            <!-- 2번째 페이지: 프리테스트 -->
             <div class="screen" id="s-pretest">
                 <div class="card">
-                    <div class="phase-badge">프리테스트</div>
-                    <p class="intro-body">아래 설문지를 작성해주세요.</p>
-                    <iframe id ="pretest-iframe" src="" width="100%" height="600px" frameborder="0">
-                    </iframe>
+                    <div class="phase-badge">사전 평가</div>
+                    <p class="intro-body">아래 내용을 읽고 허위정보 단서를 모두 선택해주세요.</p>
+
+                    <!--
+                        [주석 보존] 구글 폼 연동 방식 (기존)
+                        <iframe id="pretest-iframe" src="" width="100%" height="600px" frameborder="0"></iframe>
+                    -->
+
+                    <!-- 4개 시나리오가 JS에 의해 여기에 자동으로 생성됩니다 -->
+                    <div id="pre-scenarios-container"></div>
+
                     <div class="foot">
-                        <button class="btn-secondary" onclick="showScreen('s-setting'); updateSteps(1)">이전</button>
-                        <button class="btn-secondary" onclick="goToLearn()">다음 →</button>
+                        <button class="btn-secondary" onclick="showScreen('s-setting'); updateSteps(0)">이전</button>
+                        <button class="btn-secondary" onclick="showScreen('s-intro'); updateSteps(2)">다음</button>
+                        <!--<button class="btn-secondary" onclick="preSubmit()">학습 시작 →</button>-->
                     </div>
                 </div>
             </div>
 
-            <!-- 4번째 페이지: 학습 - 조건 A -->
+            <!-- 3번째 페이지: 학습 - 조건 A -->
             <div class="screen" id="s-learn-A">
                 <div class="card">
-                    <div class="phase-badge">학습 — 영상 <span id="A-idx">1</span> / 2</div>
+                    <div class="phase-badge">학습 — 영상 <span id="A-idx">1 / 4</span></div>
                     <p class="intro-body">지금부터 AI가 해당 영상이 왜 허위정보 동영상인지에 대해 설명을 하겠습니다.</p>
 
                     <div class="video-wrap">
@@ -121,23 +195,25 @@
 
                     <div id="A-explain-area" style="display:none">
                         <div class="explain-box">
-                            <div class="explain-title">설명 보기</div>
+                            <div class="explain-title">AI 설명</div>
                             <p id="A-explain-text"></p>
                         </div>
                     </div>
 
                     <div class="foot">
-                        <button class="btn-secondary" onclick="showScreen('s-pretest'); updateSteps(2)">이전</button>
+                        <button class="btn-secondary" id="A-prev-btn" onclick="learnPrev()"
+                            style="display:none">이전</button>
                         <button class="btn-secondary" id="A-explain-btn" onclick="getDirectInstruction()">설명 보기</button>
+                        <!--<button class="btn-secondary" id="A-next-btn" onclick="learnNext()" style="display:none">다음 →</button>-->
                         <button class="btn-secondary" id="A-next-btn" onclick="learnNext()">다음 →</button>
                     </div>
                 </div>
             </div>
 
-            <!-- 4번째 페이지: 학습 - 조건 B -->
+            <!-- 3번째 페이지: 학습 - 조건 B -->
             <div class="screen" id="s-learn-B">
                 <div class="card">
-                    <div class="phase-badge">학습 — 영상 <span id="B-idx">1</span> / 2</div>
+                    <div class="phase-badge">학습 — 영상 <span id="B-idx">1 / 4</span></div>
                     <p class="intro-body">영상을 시청하고 허위정보라고 생각되는 단서들이 있다면 무엇이 있는지 설명해주세요.</p>
 
                     <div class="video-wrap">
@@ -149,23 +225,25 @@
                     <div class="sec-lbl">AI에게 허위정보라고 생각되는 단서들이 있다면 무엇이 있는지 설명해주세요.</div>
                     <div class="chat-area" id="B-chat"></div>
                     <div class="chat-input-row">
-                        <input type="text" id="B-input" 
+                        <input type="text" id="B-input"
                             onkeydown="if(event.key==='Enter') getSelfExplanationFeedback()">
                         <button class="btn-secondary" onclick="getSelfExplanationFeedback()">전송</button>
                     </div>
 
                     <div class="foot">
-                        <button class="btn-secondary" onclick="showScreen('s-pretest'); updateSteps(2)">이전</button>
-                        <button class="btn-secondary" id="B-next-btn" onclick="learnNext()" style="display:none">다음
-                            →</button>
+                        <button class="btn-secondary" id="B-prev-btn" onclick="learnPrev()"
+                            style="display:none">이전</button>
+                        <!--<button class="btn-secondary" id="B-next-btn" onclick="learnNext()" style="display:none">다음
+                            →</button>-->
+                        <button class="btn-secondary" id="B-next-btn" onclick="learnNext()">다음 →</button>    
                     </div>
                 </div>
             </div>
 
-            <!-- 4번째 페이지: 학습 - 조건 C -->
+            <!-- 3번째 페이지: 학습 - 조건 C -->
             <div class="screen" id="s-learn-C">
                 <div class="card">
-                    <div class="phase-badge">학습 — 영상 <span id="C-idx">1</span> / 2</div>
+                    <div class="phase-badge">학습 — 영상 <span id="C-idx">1 / 4</span></div>
                     <p class="intro-body">영상을 시청한 후 AI와 대화하며 허위정보 단서를 스스로 발견해보세요.</p>
 
                     <div class="video-wrap">
@@ -183,34 +261,44 @@
                     </div>
 
                     <div class="foot">
-                        <button class="btn-secondary" onclick="showScreen('s-pretest'); updateSteps(2)">이전</button>
+                        <button class="btn-secondary" id="C-prev-btn" onclick="learnPrev()"
+                            style="display:none">이전</button>
+                        <!--<button class="btn-secondary" id="C-next-btn" onclick="learnNext()" style="display:none">다음
+                            →</button>-->
                         <button class="btn-secondary" id="C-next-btn" onclick="learnNext()">다음 →</button>
                     </div>
                 </div>
             </div>
 
-            <!-- 5번째 페이지: 포스트테스트 -->
+            <!-- 4번째 페이지: 포스트테스트 -->
             <div class="screen" id="s-posttest">
                 <div class="card">
-                    <div class="phase-badge">포스트테스트</div>
-                    <p class="intro-body">아래 설문지를 작성해주세요.</p>
-                    <iframe id ="posttest-iframe" src=" " width="100%" height="600px" frameborder="0">
-                    </iframe>
+                    <div class="phase-badge">사후 평가</div>
+                    <p class="intro-body">아래 내용을 읽고 허위정보 단서를 모두 선택해주세요.</p>
+
+                    <!--
+                        [주석 보존] 구글 폼 연동 방식 (기존)
+                        <iframe id="posttest-iframe" src=" " width="100%" height="600px" frameborder="0"></iframe>
+                        <button class="btn-secondary" onclick="startSurvey(); showScreen('s-survey'); updateSteps(5)">다음 →</button>
+                    -->
+
+                    <!-- 4개 시나리오가 JS에 의해 여기에 자동으로 생성됩니다 -->
+                    <div id="post-scenarios-container"></div>
+
                     <div class="foot">
                         <button class="btn-secondary" onclick="goBackFromPost()">이전</button>
-                        <!--<button class="btn-secondary" onclick="showScreen('s-survey'); updateSteps(5)">다음 →</button> -->
-                        <button class="btn-secondary" onclick="startSurvey(); showScreen('s-survey'); updateSteps(5)">다음 →</button>
+                        <button class="btn-secondary" onclick="postSubmit()">사후 설문 →</button>
                     </div>
                 </div>
             </div>
 
-            <!-- 6번째 페이지: 사후 설문 -->
+            <!-- 5번째 페이지: 사후 설문 -->
             <div class="screen" id="s-survey">
                 <div class="card">
                     <div class="phase-badge">사후 설문</div>
                     <p class="intro-body">아래 설문지를 작성해주세요.</p>
-                    <iframe id ="survey-iframe" src=" " width="100%" height="600px" frameborder="0"
-                        marginheight="0" marginwidth="0">
+                    <iframe id="survey-iframe" src="" width="100%" height="600px" frameborder="0" marginheight="0"
+                        marginwidth="0">
                     </iframe>
                     <div class="foot">
                         <button class="btn-secondary" onclick="showScreen('s-posttest'); updateSteps(4)">이전</button>
@@ -224,13 +312,14 @@
                 <div class="card">
                     <div style="text-align: center; padding: 48px 0 32px;">
                         <p style="font-size: 22px; font-weight: 600; margin-bottom: 16px;">수고하셨습니다!</p>
-                        <p class="intro-body">연구에 참여해 주셔서 감사합니다.</p>
+                        <p class="intro-body">연구에 참여해 주셔서 감사합니다. <br> 인터뷰를 진행하겠습니다.</p>
                     </div>
                 </div>
             </div>
 
         </div>
     </main>
+
 </body>
 
 </html>
