@@ -847,6 +847,7 @@ async function goToDone() {
 async function saveToSheet() {
     // [TODO: Apps Script URL] 아래 URL을 실제 Apps Script URL로 교체해주세요.
     //const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/[TODO: 스크립트ID]/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxWev-qCL6Ui0H9wDdlO3IC5MjJ7Yfn68wLef71fPziWqd1mq0aLfY60FrS_haRBS3j/exec';
     const timestamp = new Date().toISOString();
     const rows = [];
 
